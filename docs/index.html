@@ -198,9 +198,6 @@ python3 ~/.claude/skills/thumbcopy/scripts/setup.py                  # macOS / L
     document.querySelectorAll('.tab,.pane').forEach(e => e.classList.remove('on'));
     t.classList.add('on'); document.getElementById(t.dataset.t).classList.add('on');
   });
-  const ua = navigator.userAgent;
-  const os = /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : 'win';
-  document.querySelector(`.tab[data-t="${os}"]`).click();
   document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
     const txt = b.previousElementSibling.innerText;
     try { await navigator.clipboard.writeText(txt); } catch (e) {
