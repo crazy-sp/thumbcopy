@@ -1,5 +1,14 @@
 blank_issues_enabled: false
 contact_links:
+  - name: Question or help
+    url: https://github.com/crazy-sp/thumbcopy/discussions/categories/q-a
+    about: Ask anything about installing or using thumbcopy.
+  - name: Show your thumbnails
+    url: https://github.com/crazy-sp/thumbcopy/discussions/categories/show-and-tell
+    about: Share what you made. We love seeing it.
   - name: Troubleshooting guide
     url: https://github.com/crazy-sp/thumbcopy#troubleshooting
     about: Most install problems are fixed here in a minute.
+  - name: YouTube (@CreatorPromptAI)
+    url: https://www.youtube.com/@CreatorPromptAI
+    about: Tutorials, and comment on the videos.

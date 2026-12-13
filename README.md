@@ -224,6 +224,17 @@ The skill only connects to the internet to download:
 - Python libraries (PyPI);
 - free photos, when you ask for them (Openverse, Wikimedia Commons, NASA). Only your search words are sent.
 
+## Feedback & help
+Every message is read:
+- 🐞 **Bug:** [report it](https://github.com/crazy-sp/thumbcopy/issues/new?template=bug_report.yml) (paste the self-test output).
+- 💡 **Idea or new style:** [suggest it](https://github.com/crazy-sp/thumbcopy/issues/new?template=feature_request.yml).
+- 💬 **Feedback:** [tell us](https://github.com/crazy-sp/thumbcopy/issues/new?template=feedback.yml) what worked and what didn't.
+- 🙋 **Question:** ask in [Discussions](https://github.com/crazy-sp/thumbcopy/discussions/categories/q-a).
+- 🖼️ **Made something?** Share it in [Show and tell](https://github.com/crazy-sp/thumbcopy/discussions/categories/show-and-tell).
+- ▶️ **YouTube:** tutorials at [@CreatorPromptAI](https://www.youtube.com/@CreatorPromptAI).
+
+If thumbcopy helped you, a ⭐ on GitHub really helps.
+
 ## Contributing
 Bug reports, new styles and fixes are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Run the tests with
 `~/.thumbcopy/venv/bin/python tests/smoke_test.py`.
