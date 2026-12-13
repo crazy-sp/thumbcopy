@@ -1,0 +1,25 @@
+{
+  "name": "three_cards",
+  "about": "Two-colour headline over three tall cards with thin coloured borders; a small label + icon bottom-right of each card. Faceless list / 'made with AI' videos.",
+  "vars": {
+    "title_a": "Top 5", "title_b": "Faceless Niches!", "color_a": "#fd0101", "frame": "#cc0604",
+    "img1": "result:0", "img2": "result:1", "img3": "result:2",
+    "focus1": [0.5, 0.5], "focus2": [0.5, 0.5], "focus3": [0.5, 0.5],
+    "label1": "#1 HISTORY", "label2": "#2 SPACE", "label3": "#3 FINANCE",
+    "icon": "play", "no_icons": true, "pic_filter": {}
+  },
+  "layers": [
+    {"id": "bg", "type": "bg", "color": "#000000"},
+    {"id": "card1", "type": "image", "src": "${img1}", "focus": "${focus1}", "box": [57, 78, 356, 626], "border": {"width": 4, "color": "${frame}"}, "filter": "${pic_filter}"},
+    {"id": "card2", "type": "image", "src": "${img2}", "focus": "${focus2}", "box": [448, 81, 390, 620], "border": {"width": 4, "color": "${frame}"}, "filter": "${pic_filter}"},
+    {"id": "card3", "type": "image", "src": "${img3}", "focus": "${focus3}", "box": [864, 84, 389, 617], "border": {"width": 4, "color": "${frame}"}, "filter": "${pic_filter}"},
+    {"id": "shade", "type": "shape", "shape": "rect", "box": [0, 560, 1280, 160], "gradient": {"stops": ["#000000@0", "#000000@0.55"], "angle": 90}, "clip": [57, 78, 1196, 626]},
+    {"id": "label1", "type": "text", "text": "${label1}", "font": "Poppins", "weight": 700, "size": 32, "pos": [379, 683], "anchor": "rb", "shadow": {"blur": 8, "offset": [0, 3], "opacity": 0.9}},
+    {"id": "label2", "type": "text", "text": "${label2}", "font": "Poppins", "weight": 700, "size": 32, "pos": [815, 680], "anchor": "rb", "shadow": {"blur": 8, "offset": [0, 3], "opacity": 0.9}},
+    {"id": "label3", "type": "text", "text": "${label3}", "font": "Poppins", "weight": 700, "size": 32, "pos": [1236, 677], "anchor": "rb", "shadow": {"blur": 8, "offset": [0, 3], "opacity": 0.9}},
+    {"id": "icon1", "type": "icon", "name": "${icon}", "style": "plain", "pos": [230, 643], "size": 56, "hidden": "${no_icons}", "shadow": {"blur": 6, "offset": [0, 3], "opacity": 0.8}},
+    {"id": "icon2", "type": "icon", "name": "${icon}", "style": "plain", "pos": [677, 640], "size": 56, "hidden": "${no_icons}", "shadow": {"blur": 6, "offset": [0, 3], "opacity": 0.8}},
+    {"id": "icon3", "type": "icon", "name": "${icon}", "style": "plain", "pos": [1091, 637], "size": 56, "hidden": "${no_icons}", "shadow": {"blur": 6, "offset": [0, 3], "opacity": 0.8}},
+    {"id": "title", "type": "text", "text": "{${color_a}}${title_a}{/} ${title_b}", "font": "Poppins", "weight": 800, "tracking": -0.02, "box": [26, -14, 1227, 124], "shadow": {"blur": 12, "offset": [0, 6], "opacity": 0.7}}
+  ]
+}

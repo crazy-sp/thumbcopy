@@ -1,0 +1,28 @@
+name: release
+
+# Push a tag like v1.0.0 to publish a release with thumbcopy.zip attached.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: build thumbcopy.zip
+        run: |
+          find thumbcopy -name __pycache__ -prune -exec rm -rf {} +
+          zip -qr thumbcopy.zip thumbcopy -x "*.pyc"
+          unzip -l thumbcopy.zip | tail -1
+      - name: release notes from CHANGELOG.md
+        run: |
+          awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## \\[?"v {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
+          cat notes.md
+      - name: publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" thumbcopy.zip --title "thumbcopy $GITHUB_REF_NAME" --notes-file notes.md

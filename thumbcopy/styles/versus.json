@@ -1,0 +1,18 @@
+{
+  "name": "versus",
+  "about": "A vs B: two colour halves split on a slant, one picture each, a comic VS burst in the middle, labels on each side.",
+  "vars": {"left": "result:0", "right": "result:1", "left_label": "FREE", "right_label": "PAID", "left_col": "#1b5cff", "right_col": "#ff2d2d", "title": "WHICH WINS?"},
+  "layers": [
+    {"id": "bg", "type": "bg", "color": "${right_col}"},
+    {"id": "left_half", "type": "shape", "shape": "polygon", "points": [[0, 0], [700, 0], [580, 720], [0, 720]], "fill": "${left_col}"},
+    {"id": "tex", "type": "shape", "shape": "rays", "box": [0, 0, 1280, 720], "center_px": [640, 380], "count": 24, "colors": ["#ffffff@0.08", "#ffffff@0"]},
+    {"type": "vignette", "strength": 0.5},
+    {"id": "left_img", "type": "image", "src": "${left}", "box": [60, 190, 470, 300], "radius": 16, "rotate": 3, "border": {"width": 5, "color": "#ffffff"}, "shadow": {"blur": 20, "offset": [0, 14], "opacity": 0.7}},
+    {"id": "right_img", "type": "image", "src": "${right}", "box": [750, 190, 470, 300], "radius": 16, "rotate": -3, "border": {"width": 5, "color": "#ffffff"}, "shadow": {"blur": 20, "offset": [0, 14], "opacity": 0.7}},
+    {"id": "left_label", "type": "text", "text": "${left_label}", "font": "Anton", "box": [70, 520, 460, 120], "stroke": [{"width": 9, "color": "#000000"}]},
+    {"id": "right_label", "type": "text", "text": "${right_label}", "font": "Anton", "box": [750, 520, 460, 120], "stroke": [{"width": 9, "color": "#000000"}]},
+    {"id": "burst", "type": "shape", "shape": "burst", "box": [520, 250, 240, 220], "fill": "#ffd400", "outline": {"width": 8, "color": "#000000"}, "shadow": {"blur": 16, "offset": [0, 10], "opacity": 0.7}},
+    {"id": "vs", "type": "text", "text": "VS", "font": "Bangers", "box": [575, 300, 130, 110], "color": "#000000"},
+    {"id": "title", "type": "text", "text": "${title}", "font": "Anton", "box": [240, 18, 800, 130], "stroke": [{"width": 10, "color": "#000000"}], "shadow": {"blur": 10, "offset": [0, 8], "opacity": 0.8}}
+  ]
+}

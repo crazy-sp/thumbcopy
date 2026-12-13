@@ -1,0 +1,11 @@
+name: Idea or new style
+description: Suggest a feature, a style, an icon or an effect
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like thumbcopy to make?
+      description: Describe the look. A link to an example thumbnail is fine (please don't upload other creators' images).
+    validations:
+      required: true

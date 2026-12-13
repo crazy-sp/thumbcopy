@@ -1,0 +1,325 @@
+{
+ "name": "stick_reveal",
+ "about": "Niche reveal on black: distressed white headline, red hand-lettered pill, tool tiles + 'plus', a glowing play button, a white line-art stick figure holding cash among money bags, two stat cards with green up-arrows.",
+ "vars": {
+  "w1": "NEW",
+  "w2": "NICHE",
+  "w3": "REVEAL",
+  "pill": "Stick Figure Animation",
+  "stat1_label": "Faceless niches",
+  "stat1_value": "TOP 5",
+  "stat2_label": "Camera needed",
+  "stat2_value": "0",
+  "tool1": "brand",
+  "tool2_glyph": "user"
+ },
+ "layers": [
+  {
+   "id": "bg",
+   "type": "bg",
+   "color": "#000000"
+  },
+  {
+   "id": "title",
+   "type": "text",
+   "text": "${w1} ${w2} ${w3}",
+   "font": "Rubik Dirt",
+   "box": [
+    88,
+    30,
+    1060,
+    128
+   ],
+   "bounce": {
+    "angles": [
+     5,
+     1,
+     -5,
+     3,
+     -3
+    ],
+    "dy": 0.07,
+    "seed": 2
+   }
+  },
+  {
+   "id": "pill",
+   "type": "text",
+   "text": "${pill}",
+   "font": "Gochi Hand",
+   "box": [
+    430,
+    164,
+    381,
+    40
+   ],
+   "plate": {
+    "color": "#ef3b3b",
+    "pad": [
+     16,
+     6
+    ],
+    "radius": 9
+   }
+  },
+  {
+   "id": "tool1",
+   "type": "icon",
+   "name": "${tool1}",
+   "box": [
+    82,
+    220,
+    130,
+    126
+   ]
+  },
+  {
+   "id": "plus",
+   "type": "text",
+   "text": "+",
+   "font": "Poppins",
+   "weight": 900,
+   "size": 72,
+   "center": [
+    240,
+    286
+   ],
+   "color": "#e53935"
+  },
+  {
+   "id": "tool2",
+   "type": "icon",
+   "name": "${tool2_glyph}",
+   "style": "tile",
+   "bg": "#ffffff",
+   "glyph_color": "#3a64f0",
+   "box": [
+    270,
+    208,
+    138,
+    138
+   ]
+  },
+  {
+   "id": "yt",
+   "type": "icon",
+   "name": "play",
+   "style": "youtube",
+   "box": [
+    946,
+    196,
+    152,
+    108
+   ],
+   "glow": {
+    "color": "#ff1a1a",
+    "blur": 26,
+    "strength": 1.4
+   }
+  },
+  {
+   "id": "figure",
+   "type": "drawing",
+   "kind": "stick_figure",
+   "pose": "arms_up",
+   "box": [
+    460,
+    240,
+    420,
+    520
+   ],
+   "width": 5,
+   "color": "#ffffff"
+  },
+  {
+   "id": "bag1",
+   "type": "drawing",
+   "kind": "money_bag",
+   "box": [
+    296,
+    458,
+    170,
+    215
+   ],
+   "seed": 1
+  },
+  {
+   "id": "bag2",
+   "type": "drawing",
+   "kind": "money_bag",
+   "box": [
+    384,
+    470,
+    185,
+    240
+   ],
+   "seed": 2
+  },
+  {
+   "id": "bag3",
+   "type": "drawing",
+   "kind": "money_bag",
+   "box": [
+    530,
+    462,
+    200,
+    262
+   ],
+   "seed": 3
+  },
+  {
+   "id": "bag4",
+   "type": "drawing",
+   "kind": "money_bag",
+   "box": [
+    690,
+    476,
+    170,
+    225
+   ],
+   "seed": 4
+  },
+  {
+   "id": "bag5",
+   "type": "drawing",
+   "kind": "money_bag",
+   "box": [
+    760,
+    470,
+    195,
+    250
+   ],
+   "seed": 5
+  },
+  {
+   "id": "cash1",
+   "type": "drawing",
+   "kind": "cash_fan",
+   "box": [
+    420,
+    290,
+    140,
+    140
+   ],
+   "rotate": 18
+  },
+  {
+   "id": "cash2",
+   "type": "drawing",
+   "kind": "cash_fan",
+   "box": [
+    800,
+    318,
+    130,
+    130
+   ],
+   "rotate": -12
+  },
+  {
+   "id": "card1",
+   "type": "shape",
+   "shape": "rect",
+   "box": [
+    47,
+    394,
+    370,
+    134
+   ],
+   "radius": 18,
+   "fill": "#1b1b1d@0.94",
+   "outline": {
+    "width": 2,
+    "color": "#55555b"
+   }
+  },
+  {
+   "id": "card1_up",
+   "type": "icon",
+   "name": "up",
+   "pos": [
+    74,
+    404
+   ],
+   "size": 36
+  },
+  {
+   "id": "card1_label",
+   "type": "text",
+   "text": "${stat1_label}",
+   "font": "Poppins",
+   "weight": 500,
+   "size": 22,
+   "pos": [
+    120,
+    410
+   ],
+   "color": "#e6e6ea"
+  },
+  {
+   "id": "card1_value",
+   "type": "text",
+   "text": "${stat1_value}",
+   "font": "Poppins",
+   "weight": 700,
+   "box": [
+    64,
+    448,
+    336,
+    62
+   ]
+  },
+  {
+   "id": "card2",
+   "type": "shape",
+   "shape": "rect",
+   "box": [
+    841,
+    384,
+    382,
+    142
+   ],
+   "radius": 18,
+   "fill": "#1b1b1d@0.94",
+   "outline": {
+    "width": 2,
+    "color": "#55555b"
+   }
+  },
+  {
+   "id": "card2_up",
+   "type": "icon",
+   "name": "up",
+   "pos": [
+    908,
+    404
+   ],
+   "size": 40
+  },
+  {
+   "id": "card2_label",
+   "type": "text",
+   "text": "${stat2_label}",
+   "font": "Poppins",
+   "weight": 500,
+   "size": 22,
+   "pos": [
+    960,
+    408
+   ],
+   "color": "#e6e6ea"
+  },
+  {
+   "id": "card2_value",
+   "type": "text",
+   "text": "${stat2_value}",
+   "font": "Poppins",
+   "weight": 700,
+   "box": [
+    870,
+    448,
+    326,
+    62
+   ]
+  }
+ ]
+}

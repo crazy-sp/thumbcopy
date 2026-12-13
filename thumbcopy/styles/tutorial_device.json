@@ -1,0 +1,15 @@
+{
+  "name": "tutorial_device",
+  "about": "How-to: the result on a laptop screen, the tool's 3D icon big beside it, a 2-line title top-left (second line in the brand colour), a sticker arrow.",
+  "vars": {"line1": "MAKE THIS", "line2": "WITH CLAUDE", "screen": "result:0", "bg1": "#1a1d24", "bg2": "#050608", "tag": "FREE"},
+  "layers": [
+    {"id": "bg", "type": "bg", "radial": {"inner": "${bg1}", "outer": "${bg2}", "center": [0.65, 0.55], "radius": 0.9}},
+    {"id": "light", "type": "light", "box": [520, 180, 760, 520], "color": "brand", "alpha": 70},
+    {"id": "laptop", "type": "device", "kind": "laptop", "box": [470, 190, 780, 500], "screen": "${screen}", "shadow": {"blur": 30, "offset": [0, 24], "opacity": 0.75}},
+    {"id": "icon", "type": "icon", "name": "brand", "box": [60, 330, 330, 330], "rotate": -8, "glow": {"color": "brand", "blur": 40, "strength": 0.8}, "shadow": {"blur": 20, "offset": [0, 16], "opacity": 0.6}},
+    {"id": "line1", "type": "text", "text": "${line1}", "font": "Poppins", "weight": 900, "box": [50, 30, 700, 120], "align": "left", "shadow": {"blur": 12, "offset": [0, 8], "opacity": 0.7}},
+    {"id": "line2", "type": "text", "text": "${line2}", "font": "Poppins", "weight": 900, "box": [50, 160, 620, 110], "align": "left", "color": "brand", "shadow": {"blur": 12, "offset": [0, 8], "opacity": 0.7}},
+    {"id": "tag", "type": "text", "text": "${tag}", "font": "Poppins", "weight": 900, "size": 46, "pos": [1180, 120], "anchor": "mm", "color": "#000000", "plate": {"color": "#2fe05a", "pad": [20, 6], "radius": 10}, "rotate": 8, "sticker": {"width": 6, "color": "#ffffff"}},
+    {"id": "arrow", "type": "shape", "shape": "arrow", "from": [430, 420], "to": [600, 370], "bend": 0.3, "width": 16, "color": "#ffffff", "outline": {"width": 5, "color": "#000000"}}
+  ]
+}

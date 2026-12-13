@@ -1,0 +1,190 @@
+{
+ "name": "face_reaction",
+ "about": "The classic: a big person on one side (face covered by the brand icon unless it's the creator's own), the result on a tilted glowing card, a 2-line punchy title, a hand-drawn arrow and a circle on the important part.",
+ "vars": {
+  "line1": "I MADE THIS",
+  "line2": "IN 5 MIN",
+  "accent": "#ffd400",
+  "bg_in": "#1f3b8a",
+  "bg_out": "#050914",
+  "result": "result:0",
+  "who": "",
+  "glow": "#3c8cff"
+ },
+ "layers": [
+  {
+   "id": "bg",
+   "type": "bg",
+   "radial": {
+    "inner": "${bg_in}",
+    "outer": "${bg_out}",
+    "center": [
+     0.62,
+     0.45
+    ],
+    "radius": 0.85
+   }
+  },
+  {
+   "id": "rays",
+   "type": "shape",
+   "shape": "rays",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "center_px": [
+    820,
+    380
+   ],
+   "count": 20,
+   "colors": [
+    "#ffffff@0.07",
+    "#ffffff@0"
+   ]
+  },
+  {
+   "type": "vignette",
+   "strength": 0.45
+  },
+  {
+   "id": "card",
+   "type": "image",
+   "src": "${result}",
+   "box": [
+    560,
+    230,
+    640,
+    360
+   ],
+   "radius": 18,
+   "rotate": -4,
+   "border": {
+    "width": 5,
+    "color": "#ffffff"
+   },
+   "glow": {
+    "color": "${glow}",
+    "blur": 34,
+    "strength": 1.0
+   },
+   "shadow": {
+    "blur": 24,
+    "offset": [
+     0,
+     18
+    ],
+    "opacity": 0.7
+   }
+  },
+  {
+   "id": "circle",
+   "type": "shape",
+   "shape": "scribble",
+   "box": [
+    880,
+    300,
+    260,
+    200
+   ],
+   "color": "#ff2a2a",
+   "width": 9
+  },
+  {
+   "id": "person",
+   "type": "person",
+   "who": "${who}",
+   "face": [
+    250,
+    300
+   ],
+   "face_px": 190,
+   "rim": "#ffb070"
+  },
+  {
+   "id": "line1",
+   "type": "text",
+   "text": "${line1}",
+   "font": "Anton",
+   "box": [
+    500,
+    18,
+    740,
+    112
+   ],
+   "align": "right",
+   "stroke": [
+    {
+     "width": 10,
+     "color": "#000000"
+    }
+   ],
+   "shadow": {
+    "blur": 10,
+    "offset": [
+     0,
+     8
+    ],
+    "opacity": 0.8
+   }
+  },
+  {
+   "id": "line2",
+   "type": "text",
+   "text": "${line2}",
+   "font": "Anton",
+   "box": [
+    600,
+    126,
+    640,
+    92
+   ],
+   "align": "right",
+   "color": "${accent}",
+   "stroke": [
+    {
+     "width": 10,
+     "color": "#000000"
+    }
+   ],
+   "shadow": {
+    "blur": 10,
+    "offset": [
+     0,
+     8
+    ],
+    "opacity": 0.8
+   }
+  },
+  {
+   "id": "arrow",
+   "type": "shape",
+   "shape": "arrow",
+   "from": [
+    700,
+    170
+   ],
+   "to": [
+    860,
+    330
+   ],
+   "bend": -0.35,
+   "width": 18,
+   "color": "#ff2a2a",
+   "outline": {
+    "width": 6,
+    "color": "#ffffff"
+   },
+   "shadow": {
+    "blur": 8,
+    "offset": [
+     0,
+     6
+    ],
+    "opacity": 0.6
+   }
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "note": "A spec that starts from a style and changes it. Save as PROJ/specs/<name>.json, render with render.py.",
+ "extends": "three_cards.json",
+ "name": "ep12_three_cards",
+ "vars": {
+  "title_a": "Top 5",
+  "title_b": "Faceless Niches!",
+  "img1": "pyramids.jpg",
+  "img2": "astronaut.jpg",
+  "img3": "cash.jpg",
+  "focus1": [
+   0.15,
+   0.5
+  ],
+  "focus2": [
+   0.8,
+   0.5
+  ],
+  "label1": "#1 HISTORY",
+  "label2": "#2 SPACE",
+  "label3": "#3 FINANCE"
+ },
+ "set": {
+  "title.font": "Poppins",
+  "card2.rotate": 0
+ },
+ "add": [
+  {
+   "after": "card3",
+   "layer": {
+    "id": "badge",
+    "type": "emoji",
+    "char": "🔥",
+    "center": [
+     1210,
+     130
+    ],
+    "size": 90,
+    "rotate": 12
+   }
+  }
+ ],
+ "remove": []
+}

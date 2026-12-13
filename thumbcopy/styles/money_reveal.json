@@ -1,0 +1,452 @@
+{
+ "name": "money_reveal",
+ "about": "Money / side-hustle reveal: glowing blue headline + boxed word, stat card top-left, three app tiles bracketed into one big logo, green money pile, two tall glowing cards with captions.",
+ "vars": {
+  "title_a": "NEW AI",
+  "title_b": "REVEAL",
+  "kicker_a": "PASSIVE",
+  "kicker_b": "INCOME!",
+  "stat_label": "Est. RPM range",
+  "stat_value": "{#30d158}$${/}15-40",
+  "img1": "result:0",
+  "img2": "result:1",
+  "focus1": [
+   0.5,
+   0.5
+  ],
+  "focus2": [
+   0.5,
+   0.5
+  ],
+  "cap1": "TO {#ffa21e}EXPLORE{/}\nTHE UNIVERSE",
+  "cap2": "{#ffa21e}LOST{/}\nEMPIRES",
+  "emoji1": "👀",
+  "emoji2": "🧠",
+  "logo": "brand"
+ },
+ "layers": [
+  {
+   "id": "bg",
+   "type": "bg",
+   "color": "#000000"
+  },
+  {
+   "id": "pile",
+   "type": "drawing",
+   "kind": "money_pile",
+   "box": [
+    -20,
+    430,
+    1320,
+    300
+   ],
+   "color": "#44e04c",
+   "ink": "#0d6a19",
+   "peak": 0.5,
+   "seed": 7,
+   "glow": {
+    "color": "#2bff4a",
+    "blur": 30,
+    "strength": 0.5
+   },
+   "filter": {
+    "saturation": 1.3
+   },
+   "profile": [
+    [
+     0,
+     0.27
+    ],
+    [
+     0.25,
+     0.17
+    ],
+    [
+     0.48,
+     0.08
+    ],
+    [
+     0.62,
+     0.13
+    ],
+    [
+     0.8,
+     0.43
+    ],
+    [
+     1,
+     0.52
+    ]
+   ],
+   "note": 0.045,
+   "density": 1.4
+  },
+  {
+   "id": "bracket",
+   "type": "shape",
+   "shape": "polyline",
+   "points": [
+    [
+     215,
+     292
+    ],
+    [
+     290,
+     292
+    ],
+    [
+     318,
+     320
+    ],
+    [
+     318,
+     610
+    ],
+    [
+     290,
+     637
+    ],
+    [
+     215,
+     637
+    ]
+   ],
+   "width": 4,
+   "color": "#4f7dff",
+   "glow": {
+    "color": "#3c6eff",
+    "blur": 8
+   }
+  },
+  {
+   "id": "arrow",
+   "type": "shape",
+   "shape": "arrow",
+   "from": [
+    215,
+    455
+   ],
+   "to": [
+    392,
+    455
+   ],
+   "bend": 0,
+   "width": 4,
+   "head": 6,
+   "taper": false,
+   "color": "#4f8dff",
+   "glow": {
+    "color": "#3c6eff",
+    "blur": 8
+   }
+  },
+  {
+   "id": "app1",
+   "type": "icon",
+   "name": "camera",
+   "style": "app",
+   "bg": [
+    "#c13584",
+    "#f77737"
+   ],
+   "box": [
+    62,
+    228,
+    124,
+    134
+   ],
+   "shadow": {
+    "blur": 10,
+    "offset": [
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "id": "app2",
+   "type": "icon",
+   "name": "play",
+   "style": "app",
+   "bg": [
+    "#ff4b3a",
+    "#c80a0a"
+   ],
+   "box": [
+    55,
+    400,
+    140,
+    140
+   ],
+   "shadow": {
+    "blur": 10,
+    "offset": [
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "id": "app3",
+   "type": "icon",
+   "name": "note",
+   "style": "app",
+   "bg": [
+    "#3a3a3e",
+    "#0d0d0f"
+   ],
+   "box": [
+    55,
+    552,
+    140,
+    145
+   ],
+   "shadow": {
+    "blur": 10,
+    "offset": [
+     4,
+     8
+    ]
+   }
+  },
+  {
+   "id": "logo",
+   "type": "icon",
+   "name": "${logo}",
+   "box": [
+    398,
+    340,
+    210,
+    230
+   ],
+   "glow": {
+    "color": "#3c8cff",
+    "blur": 30,
+    "strength": 0.9
+   }
+  },
+  {
+   "id": "card1",
+   "type": "image",
+   "src": "${img1}",
+   "focus": "${focus1}",
+   "box": [
+    660,
+    196,
+    304,
+    494
+   ],
+   "rotate": 3,
+   "border": {
+    "width": 4,
+    "color": "#f2f6ff"
+   },
+   "glow": {
+    "color": "#3c96ff",
+    "blur": 26,
+    "strength": 0.9
+   }
+  },
+  {
+   "id": "card2",
+   "type": "image",
+   "src": "${img2}",
+   "focus": "${focus2}",
+   "box": [
+    906,
+    84,
+    340,
+    584
+   ],
+   "rotate": -2,
+   "border": {
+    "width": 4,
+    "color": "#f2f6ff"
+   },
+   "glow": {
+    "color": "#3c96ff",
+    "blur": 26,
+    "strength": 0.9
+   }
+  },
+  {
+   "id": "cap1",
+   "type": "text",
+   "text": "${cap1}",
+   "font": "Poppins",
+   "weight": 800,
+   "size": 26,
+   "line_gap": 1.15,
+   "center": [
+    812,
+    443
+   ],
+   "stroke": [
+    {
+     "width": 5,
+     "color": "#000000"
+    }
+   ]
+  },
+  {
+   "id": "emoji1",
+   "type": "emoji",
+   "char": "${emoji1}",
+   "center": [
+    812,
+    408
+   ],
+   "size": 30
+  },
+  {
+   "id": "cap2",
+   "type": "text",
+   "text": "${cap2}",
+   "font": "Poppins",
+   "weight": 800,
+   "size": 26,
+   "line_gap": 1.15,
+   "center": [
+    1072,
+    397
+   ],
+   "stroke": [
+    {
+     "width": 5,
+     "color": "#000000"
+    }
+   ]
+  },
+  {
+   "id": "emoji2",
+   "type": "emoji",
+   "char": "${emoji2}",
+   "center": [
+    1068,
+    448
+   ],
+   "size": 34
+  },
+  {
+   "id": "title_a",
+   "type": "text",
+   "text": "${title_a}",
+   "font": "Montserrat",
+   "weight": 900,
+   "box": [
+    330,
+    28,
+    510,
+    94
+   ],
+   "fill": {
+    "gradient": [
+     "#3aa6ff",
+     "#2f6bff"
+    ],
+    "angle": 90
+   },
+   "glow": {
+    "color": "#2f7dff",
+    "blur": 22,
+    "strength": 1.1
+   }
+  },
+  {
+   "id": "title_b",
+   "type": "text",
+   "text": "${title_b}",
+   "font": "Montserrat",
+   "weight": 900,
+   "box": [
+    442,
+    168,
+    284,
+    64
+   ],
+   "plate": {
+    "color": "#2f6bff",
+    "pad": [
+     16,
+     8
+    ],
+    "radius": 3
+   },
+   "glow": {
+    "color": "#2f7dff",
+    "blur": 24,
+    "strength": 1.0
+   }
+  },
+  {
+   "id": "kicker",
+   "type": "text",
+   "text": "${kicker_a} {#4cd137}${kicker_b}{/}",
+   "font": "Poppins",
+   "weight": 800,
+   "box": [
+    22,
+    25,
+    276,
+    30
+   ],
+   "align": "left"
+  },
+  {
+   "id": "stat_card",
+   "type": "shape",
+   "shape": "rect",
+   "box": [
+    23,
+    70,
+    274,
+    118
+   ],
+   "radius": 14,
+   "fill": "#262628",
+   "outline": {
+    "width": 3,
+    "color": "#e0673a"
+   }
+  },
+  {
+   "id": "stat_label",
+   "type": "text",
+   "text": "${stat_label}",
+   "font": "Poppins",
+   "weight": 500,
+   "color": "#c8c8cc",
+   "box": [
+    46,
+    84,
+    184,
+    30
+   ],
+   "align": "left"
+  },
+  {
+   "id": "stat_up",
+   "type": "icon",
+   "name": "up",
+   "pos": [
+    236,
+    82
+   ],
+   "size": 30
+  },
+  {
+   "id": "stat_value",
+   "type": "text",
+   "text": "${stat_value}",
+   "font": "Poppins",
+   "weight": 800,
+   "box": [
+    38,
+    114,
+    245,
+    58
+   ],
+   "align": "left"
+  }
+ ]
+}

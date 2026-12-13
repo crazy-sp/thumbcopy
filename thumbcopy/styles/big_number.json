@@ -1,0 +1,18 @@
+{
+  "name": "big_number",
+  "about": "Listicle: a giant 3D number on the left, the items as stacked pills on the right, an emoji for emotion, a short title.",
+  "vars": {"number": "5", "title": "FACELESS NICHES", "item1": "History", "item2": "Finance", "item3": "Space", "emoji": "🤯",
+           "bg1": "#2a0b4a", "bg2": "#07020f", "num_top": "#ffe25a", "num_bot": "#ff8a00", "pill": "#ffffff", "pill_text": "#111111"},
+  "layers": [
+    {"id": "bg", "type": "bg", "gradient": {"stops": ["${bg1}", "${bg2}"], "angle": 120}},
+    {"id": "glow", "type": "light", "box": [40, 120, 520, 560], "color": "${num_bot}", "alpha": 70},
+    {"type": "grain", "amount": 4},
+    {"id": "number", "type": "text", "text": "${number}", "font": "Anton", "box": [60, 60, 440, 620], "fill": {"gradient": ["${num_top}", "${num_bot}"], "angle": 90},
+     "extrude": {"depth": 18, "color": "#5a1a00", "angle": 60}, "stroke": [{"width": 8, "color": "#000000"}], "shadow": {"blur": 24, "offset": [0, 20], "opacity": 0.8}},
+    {"id": "title", "type": "text", "text": "${title}", "font": "Anton", "box": [540, 40, 700, 110], "align": "left", "stroke": [{"width": 8, "color": "#000000"}]},
+    {"id": "item1", "type": "text", "text": "${item1}", "font": "Poppins", "weight": 800, "size": 64, "pos": [560, 200], "color": "${pill_text}", "plate": {"color": "${pill}", "pad": [30, 10], "radius": 18}, "rotate": -2, "shadow": {"blur": 14, "offset": [0, 10], "opacity": 0.6}},
+    {"id": "item2", "type": "text", "text": "${item2}", "font": "Poppins", "weight": 800, "size": 64, "pos": [600, 340], "color": "${pill_text}", "plate": {"color": "${pill}", "pad": [30, 10], "radius": 18}, "rotate": 1, "shadow": {"blur": 14, "offset": [0, 10], "opacity": 0.6}},
+    {"id": "item3", "type": "text", "text": "${item3}", "font": "Poppins", "weight": 800, "size": 64, "pos": [560, 480], "color": "${pill_text}", "plate": {"color": "${pill}", "pad": [30, 10], "radius": 18}, "rotate": -1, "shadow": {"blur": 14, "offset": [0, 10], "opacity": 0.6}},
+    {"id": "emoji", "type": "emoji", "char": "${emoji}", "center": [1130, 560], "size": 170, "rotate": -10, "shadow": {"blur": 14, "offset": [0, 10], "opacity": 0.6}}
+  ]
+}

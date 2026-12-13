@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Troubleshooting guide
+    url: https://github.com/crazy-sp/thumbcopy#troubleshooting
+    about: Most install problems are fixed here in a minute.

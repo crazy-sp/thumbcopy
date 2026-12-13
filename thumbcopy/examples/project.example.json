@@ -1,0 +1,66 @@
+{
+  "topic": "how to make thumbnails with Claude",
+  "refs_dir": "/path/to/your/reference_thumbnails",
+  "results_dir": "/path/to/your/results",
+  "skill_scripts": "(set by init_project.py)",
+  "cover_face": true,
+  "brand": {
+    "word": "Claude",
+    "color": [
+      247,
+      119,
+      63
+    ],
+    "icon_png": null,
+    "draw_mark": true
+  },
+  "text": {
+    "command": "/thumbnails",
+    "statement": "it’s over…",
+    "title1": "Thumbnail",
+    "title2": "Expert",
+    "tv_title": "thumbnails",
+    "tv_nav": [
+      "Home",
+      "Thumbnails",
+      "Styles",
+      "Trending",
+      "My List"
+    ],
+    "tile_labels": [
+      "Face-off",
+      "Volt",
+      "Dossier",
+      "Map War",
+      "Red Circle",
+      "Case File"
+    ],
+    "app_title": "thumbnail-studio  ·  12 variations",
+    "before_lines": [
+      "strait of hormuz",
+      "explained (part 1)"
+    ],
+    "before_tag": "BEFORE",
+    "after_tag": "AFTER"
+  },
+  "cast": {
+    "monitor_wall": "p169",
+    "neon_city": "p106",
+    "tv_ui": "p167",
+    "command": "p168",
+    "statement": "p79",
+    "collage_person": "p169",
+    "before_after": "p20"
+  },
+  "layouts": [],
+  "history": [
+    {
+      "request": "take the collage, put the monitor_wall person in the centre, title on top",
+      "made": "out/collage_person.jpg"
+    }
+  ],
+  "refs_are_mine": false,
+  "vars": {
+    "topic_word": "faceless"
+  }
+}

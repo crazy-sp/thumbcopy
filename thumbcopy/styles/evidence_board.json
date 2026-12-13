@@ -1,0 +1,411 @@
+{
+ "name": "evidence_board",
+ "about": "Detective / documentary board: dark vintage map, aged photo prints, red pins joined by string, a circled place, two-colour headline + red pills. History and true-crime videos.",
+ "vars": {
+  "title_a": "Top 5",
+  "title_b": "Faceless Niches",
+  "color_a": "#fe0101",
+  "pill1": "No Face",
+  "pill2": "No Camera",
+  "p1": "result:0",
+  "p2": "result:1",
+  "p3": "result:2",
+  "p4": "result:3",
+  "sepia1": 1,
+  "sepia2": 1,
+  "sepia3": 1,
+  "sepia4": 0,
+  "map_bbox": [
+   13.1,
+   37.8,
+   36.1,
+   47.1
+  ],
+  "map_labels": [
+   [
+    "CROATIA",
+    15.6,
+    45.6
+   ],
+   [
+    "BOSNIA",
+    17.8,
+    44.2
+   ],
+   [
+    "SERBIA",
+    21.0,
+    44.0
+   ],
+   [
+    "ITALY",
+    13.9,
+    42.2
+   ]
+  ],
+  "circle_box": [
+   232,
+   222,
+   126,
+   64
+  ]
+ },
+ "layers": [
+  {
+   "id": "map",
+   "type": "map",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "bbox": "${map_bbox}",
+   "land": "#28403e",
+   "ocean": "#122626",
+   "border": "#a9c2bb@0.45",
+   "relief": false,
+   "labels": "${map_labels}",
+   "label_font": "Source Serif 4",
+   "label_size": 26,
+   "pad": 0,
+   "ocean_texture": true
+  },
+  {
+   "id": "tone",
+   "type": "adjust",
+   "saturation": 0.85,
+   "contrast": 0.95
+  },
+  {
+   "type": "grain",
+   "amount": 7
+  },
+  {
+   "type": "vignette",
+   "strength": 0.55
+  },
+  {
+   "id": "circle",
+   "type": "shape",
+   "shape": "scribble",
+   "box": "${circle_box}",
+   "color": "#c8302a",
+   "width": 4
+  },
+  {
+   "id": "photo1",
+   "type": "image",
+   "src": "${p1}",
+   "box": [
+    62,
+    418,
+    486,
+    262
+   ],
+   "frame": {
+    "kind": "paper",
+    "margin": 22,
+    "seed": 3
+   },
+   "filter": {
+    "sepia": "${sepia1}",
+    "contrast": 1.05
+   },
+   "rotate": -3,
+   "shadow": {
+    "blur": 16,
+    "offset": [
+     6,
+     12
+    ],
+    "opacity": 0.75
+   }
+  },
+  {
+   "id": "photo2",
+   "type": "image",
+   "src": "${p2}",
+   "box": [
+    512,
+    88,
+    350,
+    478
+   ],
+   "frame": {
+    "kind": "paper",
+    "margin": 24,
+    "seed": 4
+   },
+   "filter": {
+    "sepia": "${sepia2}",
+    "contrast": 1.08
+   },
+   "rotate": 2,
+   "shadow": {
+    "blur": 16,
+    "offset": [
+     6,
+     12
+    ],
+    "opacity": 0.75
+   }
+  },
+  {
+   "id": "photo3",
+   "type": "image",
+   "src": "${p3}",
+   "box": [
+    908,
+    38,
+    326,
+    238
+   ],
+   "frame": {
+    "kind": "paper",
+    "margin": 20,
+    "seed": 5
+   },
+   "filter": {
+    "sepia": "${sepia3}",
+    "contrast": 1.05
+   },
+   "rotate": 3,
+   "shadow": {
+    "blur": 16,
+    "offset": [
+     6,
+     12
+    ],
+    "opacity": 0.75
+   }
+  },
+  {
+   "id": "photo4",
+   "type": "image",
+   "src": "${p4}",
+   "box": [
+    774,
+    330,
+    452,
+    342
+   ],
+   "frame": {
+    "kind": "paper",
+    "margin": 22,
+    "seed": 6
+   },
+   "filter": {
+    "sepia": "${sepia4}",
+    "contrast": 1.05
+   },
+   "rotate": -2,
+   "shadow": {
+    "blur": 16,
+    "offset": [
+     6,
+     12
+    ],
+    "opacity": 0.75
+   }
+  },
+  {
+   "id": "string",
+   "type": "shape",
+   "shape": "polyline",
+   "points": [
+    [
+     243,
+     416
+    ],
+    [
+     631,
+     557
+    ],
+    [
+     1098,
+     315
+    ]
+   ],
+   "width": 3,
+   "color": "#8e1a17",
+   "shadow": {
+    "blur": 2,
+    "offset": [
+     2,
+     3
+    ],
+    "opacity": 0.6
+   }
+  },
+  {
+   "id": "string2",
+   "type": "shape",
+   "shape": "line",
+   "points": [
+    [
+     318,
+     283
+    ],
+    [
+     631,
+     557
+    ]
+   ],
+   "width": 3,
+   "color": "#8e1a17",
+   "shadow": {
+    "blur": 2,
+    "offset": [
+     2,
+     3
+    ],
+    "opacity": 0.6
+   }
+  },
+  {
+   "id": "pin1",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    231,
+    404,
+    24,
+    24
+   ],
+   "gradient": {
+    "stops": [
+     "#ff5a5a",
+     "#a50d0d"
+    ],
+    "angle": 60
+   },
+   "shadow": {
+    "blur": 3,
+    "offset": [
+     2,
+     4
+    ],
+    "opacity": 0.7
+   }
+  },
+  {
+   "id": "pin2",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    619,
+    545,
+    24,
+    24
+   ],
+   "gradient": {
+    "stops": [
+     "#ff5a5a",
+     "#a50d0d"
+    ],
+    "angle": 60
+   },
+   "shadow": {
+    "blur": 3,
+    "offset": [
+     2,
+     4
+    ],
+    "opacity": 0.7
+   }
+  },
+  {
+   "id": "pin3",
+   "type": "shape",
+   "shape": "circle",
+   "box": [
+    1086,
+    303,
+    24,
+    24
+   ],
+   "gradient": {
+    "stops": [
+     "#ff5a5a",
+     "#a50d0d"
+    ],
+    "angle": 60
+   },
+   "shadow": {
+    "blur": 3,
+    "offset": [
+     2,
+     4
+    ],
+    "opacity": 0.7
+   }
+  },
+  {
+   "id": "title",
+   "type": "text",
+   "runs": [
+    {
+     "text": "${title_a} ",
+     "color": "${color_a}",
+     "scale": 1.25
+    },
+    {
+     "text": "${title_b}"
+    }
+   ],
+   "font": "Poppins",
+   "weight": 800,
+   "box": [
+    43,
+    4,
+    1152,
+    137
+   ],
+   "valign": "top",
+   "stroke": [
+    {
+     "width": 3,
+     "color": "#1a1a1a"
+    }
+   ],
+   "shadow": {
+    "blur": 14,
+    "offset": [
+     0,
+     6
+    ],
+    "opacity": 0.8
+   }
+  },
+  {
+   "id": "pill",
+   "type": "text",
+   "text": "${pill1}{#ffffff}/{/}${pill2}",
+   "font": "Poppins",
+   "weight": 700,
+   "box": [
+    586,
+    126,
+    570,
+    44
+   ],
+   "plate": {
+    "color": "#ee0807",
+    "pad": [
+     14,
+     6
+    ],
+    "radius": 12
+   },
+   "shadow": {
+    "blur": 8,
+    "offset": [
+     0,
+     4
+    ],
+    "opacity": 0.6
+   }
+  }
+ ]
+}

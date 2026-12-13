@@ -1,0 +1,68 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 6 * * 1"   # weekly: catches breakage from new library or font versions
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python: ["3.10", "3.12", "3.13"]
+    env:
+      THUMBCOPY_HOME: ${{ github.workspace }}/.thumbcopy-home
+      PYTHONIOENCODING: ""          # test the real default console encoding
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: setup.py (installs everything, then runs doctor.py)
+        run: python thumbcopy/scripts/setup.py
+      - name: end-to-end test
+        shell: bash
+        run: |
+          if [ "$RUNNER_OS" = "Windows" ]; then PY="$THUMBCOPY_HOME/venv/Scripts/python.exe"; else PY="$THUMBCOPY_HOME/venv/bin/python"; fi
+          EXTRA=""; if [ "${{ matrix.python }}" = "3.12" ]; then EXTRA="--people"; fi
+          THUMBCOPY_TEST_ARTIFACTS="$GITHUB_WORKSPACE/test-out" "$PY" tests/smoke_test.py $EXTRA
+      - name: setup.py again (re-running must be safe)
+        run: python thumbcopy/scripts/setup.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: renders-${{ matrix.os }}-py${{ matrix.python }}
+          path: |
+            test-out/
+            .thumbcopy-home/selftest/
+          if-no-files-found: ignore
+
+  installers:
+    name: installer / ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: install.sh (from this checkout)
+        if: runner.os != 'Windows'
+        run: THUMBCOPY_SOURCE="$GITHUB_WORKSPACE/thumbcopy" bash install.sh --yes && test -f "$HOME/.claude/skills/thumbcopy/SKILL.md"
+      - name: install.ps1 (from this checkout)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $env:THUMBCOPY_SOURCE = "$env:GITHUB_WORKSPACE\thumbcopy"
+          ./install.ps1 -Yes
+          if (-not (Test-Path "$HOME\.claude\skills\thumbcopy\SKILL.md")) { throw "skill not installed" }

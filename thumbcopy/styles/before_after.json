@@ -1,0 +1,15 @@
+{
+  "name": "before_after",
+  "about": "Split screen: dull BEFORE on the left, vivid AFTER on the right, a slanted white divider, a big arrow in the middle and a title on top.",
+  "vars": {"title": "FROM THIS TO THIS", "before": "result:1", "after": "result:0", "before_tag": "BEFORE", "after_tag": "AFTER", "accent": "#2fe05a"},
+  "layers": [
+    {"id": "bg", "type": "bg", "color": "#0b0b0e"},
+    {"id": "before", "type": "image", "src": "${before}", "box": [0, 0, 660, 720], "filter": {"saturation": 0.35, "brightness": 0.7, "contrast": 0.9}},
+    {"id": "after", "type": "image", "src": "${after}", "quad": [[700, 0], [1280, 0], [1280, 720], [600, 720]], "filter": {"saturation": 1.2, "contrast": 1.08}},
+    {"id": "divider", "type": "shape", "shape": "line", "points": [[700, -10], [600, 730]], "width": 14, "color": "#ffffff", "glow": {"color": "#ffffff", "blur": 18, "strength": 0.6}},
+    {"id": "before_tag", "type": "text", "text": "${before_tag}", "font": "Poppins", "weight": 900, "size": 44, "pos": [40, 640], "anchor": "lb", "plate": {"color": "#e53935", "pad": [18, 6], "radius": 8}, "rotate": 3},
+    {"id": "after_tag", "type": "text", "text": "${after_tag}", "font": "Poppins", "weight": 900, "size": 44, "pos": [1240, 640], "anchor": "rb", "color": "#000000", "plate": {"color": "${accent}", "pad": [18, 6], "radius": 8}, "rotate": -3},
+    {"id": "arrow", "type": "shape", "shape": "arrow", "from": [470, 420], "to": [800, 420], "bend": -0.2, "width": 26, "color": "#ffffff", "outline": {"width": 6, "color": "#000000"}, "shadow": {"blur": 12, "offset": [0, 8], "opacity": 0.7}},
+    {"id": "title", "type": "text", "text": "${title}", "font": "Anton", "box": [40, 20, 1200, 120], "stroke": [{"width": 10, "color": "#000000"}], "shadow": {"blur": 12, "offset": [0, 8], "opacity": 0.8}}
+  ]
+}

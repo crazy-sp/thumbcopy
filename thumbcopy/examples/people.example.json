@@ -1,0 +1,48 @@
+{
+ "p169": {
+  "file": "p169.png",
+  "face": [
+   530,
+   300
+  ],
+  "face_w": 200,
+  "tilt": -5
+ },
+ "p106": {
+  "file": "p106.png",
+  "face": [
+   372,
+   185
+  ],
+  "face_w": 144,
+  "tilt": -6,
+  "hand": [
+   460,
+   440
+  ]
+ },
+ "p20": {
+  "file": "p20.png",
+  "face": [
+   372,
+   345
+  ],
+  "face_w": 132,
+  "tilt": 8,
+  "clip": [
+   [
+    505,
+    360,
+    960,
+    640
+   ]
+  ]
+ },
+ "_how_to": {
+  "face": "[x,y] centre of the face in source px",
+  "face_w": "face width ear to ear (px)",
+  "tilt": "head roll in degrees",
+  "hand": "optional [x,y] of a held device",
+  "clip": "optional [[x0,y0,x1,y1]] boxes to erase"
+ }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "map_grid",
+  "about": "Two-colour headline over a 2x2 grid of white-framed cards, a stat pill in the centre and green pills on the edges. Map / explainer / 'what I made' videos.",
+  "vars": {
+    "title_a": "Faceless", "title_b": "Niches", "color_a": "#4ee21b",
+    "img2": "result:0", "img3": "result:1", "img4": "result:2",
+    "label1": "MAPS", "label2": "", "label3": "", "label4": "",
+    "centre": "TOP 5", "pill1": "WITH 100% AI", "pill2": "No Camera Needed"
+  },
+  "layers": [
+    {"id": "bg", "type": "bg", "color": "#000000"},
+    {"id": "map1", "type": "map", "box": [107, 109, 513, 281], "focus": "Japan", "parts": {"Japan": ["#e8792a", "#3d7fd6", "#d8372a", "#e3b62c"]},
+     "land": "#4f6a45", "ocean": "#103b52", "border": "#ffffff@0.25", "radius": 12, "frame_border": {"width": 3, "color": "#f0f0f0"}, "pad": 0.06,
+     "labels": [["HOKKAIDO", 142.8, 43.4, -40, -30], ["HONSHU", 139.0, 37.5, 55, -10], ["KYUSHU", 130.8, 32.6, -40, -12], ["SHIKOKU", 133.5, 33.7, 25, 18]], "label_size": 13},
+    {"id": "card2", "type": "image", "src": "${img2}", "box": [652, 110, 525, 290], "radius": 12, "border": {"width": 3, "color": "#f0f0f0"}},
+    {"id": "card3", "type": "image", "src": "${img3}", "box": [100, 414, 520, 285], "radius": 12, "border": {"width": 3, "color": "#f0f0f0"}},
+    {"id": "card4", "type": "image", "src": "${img4}", "box": [655, 412, 525, 288], "radius": 12, "border": {"width": 3, "color": "#f0f0f0"}},
+    {"id": "label2", "type": "text", "text": "${label2}", "font": "Poppins", "weight": 800, "size": 26, "pos": [674, 376], "anchor": "lb", "shadow": {"blur": 6, "offset": [0, 3], "opacity": 0.95}},
+    {"id": "label3", "type": "text", "text": "${label3}", "font": "Poppins", "weight": 800, "size": 26, "pos": [122, 677], "anchor": "lb", "shadow": {"blur": 6, "offset": [0, 3], "opacity": 0.95}},
+    {"id": "label4", "type": "text", "text": "${label4}", "font": "Poppins", "weight": 800, "size": 26, "pos": [677, 677], "anchor": "lb", "shadow": {"blur": 6, "offset": [0, 3], "opacity": 0.95}},
+    {"id": "title", "type": "text", "text": "{${color_a}}${title_a}{/} ${title_b}", "font": "Poppins", "weight": 700, "box": [77, 4, 1132, 126], "shadow": {"blur": 10, "offset": [0, 5], "opacity": 0.6}},
+    {"id": "centre", "type": "shape", "shape": "rect", "box": [546, 358, 238, 92], "radius": 16, "fill": "#262628", "outline": {"width": 3, "color": "#eeeeee"}, "shadow": {"blur": 14, "offset": [0, 6], "opacity": 0.8}},
+    {"id": "centre_text", "type": "text", "text": "${centre}", "font": "Poppins", "weight": 800, "box": [566, 374, 140, 58], "align": "left"},
+    {"id": "centre_up", "type": "icon", "name": "up", "box": [714, 380, 52, 52]},
+    {"id": "pill1", "type": "text", "text": "${pill1}", "font": "Poppins", "weight": 800, "box": [893, 110, 276, 42],
+     "plate": {"color": "#4cd41c", "pad": [12, 4], "radius": 10, "border": {"width": 2, "color": "#1b8a10"}}, "stroke": [{"width": 3, "color": "#0e3a08"}], "shadow": {"blur": 6, "offset": [0, 3], "opacity": 0.7}},
+    {"id": "pill2", "type": "text", "text": "${pill2}", "font": "Poppins", "weight": 700, "box": [500, 592, 336, 46],
+     "plate": {"color": "#33c414", "pad": [12, 4], "radius": 10, "border": {"width": 2, "color": "#1b8a10"}}, "stroke": [{"width": 3, "color": "#0e3a08"}], "shadow": {"blur": 6, "offset": [0, 3], "opacity": 0.7}}
+  ]
+}

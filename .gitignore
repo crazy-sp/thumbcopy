@@ -1,0 +1,10 @@
+# build output (the zip is built by the release workflow)
+*.zip
+__pycache__/
+*.pyc
+.thumbcopy-home/
+test-out/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
