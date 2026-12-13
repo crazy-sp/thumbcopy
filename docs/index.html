@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thumbcopy: free Claude skill for YouTube thumbnails</title>
+<meta name="description" content="A free Claude skill that copies any YouTube thumbnail style and makes it for your video. Exact fonts, colours and layouts. Windows, macOS, Linux.">
+<meta property="og:title" content="thumbcopy: make any YouTube thumbnail, free, with Claude">
+<meta property="og:description" content="Copy any thumbnail style you like and make it for your video. Free, open source, runs on your computer.">
+<meta property="og:image" content="https://crazy-sp.github.io/thumbcopy/gallery/social.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23f7773f'/><g stroke='white' stroke-width='9' stroke-linecap='round'><path d='M50 18v64M18 50h64M27 27l46 46M73 27L27 73'/></g></svg>">
+<style>
+  :root { --bg:#0b0d12; --panel:#141821; --line:#232938; --text:#e8ebf2; --muted:#9aa3b5; --brand:#f7773f; --brand2:#ffb36b; --ok:#3ddc84; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin:0; background:var(--bg); color:var(--text); font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  a { color:var(--brand2); text-decoration:none; } a:hover { text-decoration:underline; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  nav { position:sticky; top:0; z-index:5; background:rgba(11,13,18,.85); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  nav .wrap { display:flex; align-items:center; gap:24px; height:60px; }
+  .logo { display:flex; align-items:center; gap:10px; font-weight:800; font-size:18px; color:var(--text); }
+  .logo i { width:28px; height:28px; border-radius:8px; background:var(--brand); display:grid; place-items:center; font-style:normal; color:#fff; font-size:18px; }
+  nav .links { margin-left:auto; display:flex; gap:22px; font-size:15px; }
+  nav .links a { color:var(--muted); } nav .links a:hover { color:var(--text); text-decoration:none; }
+  .hero { padding:80px 0 40px; text-align:center; background:radial-gradient(60% 60% at 50% 0%, rgba(247,119,63,.22), transparent 70%); }
+  .pill { display:inline-block; padding:5px 14px; border:1px solid var(--line); border-radius:99px; color:var(--muted); font-size:14px; margin-bottom:22px; }
+  h1 { font-size:clamp(36px,6vw,64px); line-height:1.05; margin:0 0 18px; letter-spacing:-.02em; }
+  h1 span { background:linear-gradient(90deg,var(--brand),var(--brand2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .sub { font-size:clamp(17px,2.2vw,21px); color:var(--muted); max-width:760px; margin:0 auto 32px; }
+  .cta { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+  .btn { padding:13px 22px; border-radius:10px; font-weight:700; border:1px solid var(--line); color:var(--text); background:var(--panel); }
+  .btn.main { background:var(--brand); border-color:var(--brand); color:#fff; }
+  .btn:hover { text-decoration:none; filter:brightness(1.1); }
+  .hero img { width:100%; max-width:980px; margin-top:48px; border-radius:14px; border:1px solid var(--line); box-shadow:0 30px 80px rgba(0,0,0,.5); }
+  section { padding:72px 0; border-top:1px solid var(--line); }
+  h2 { font-size:clamp(28px,4vw,40px); margin:0 0 10px; letter-spacing:-.01em; }
+  .lead { color:var(--muted); margin:0 0 36px; font-size:18px; }
+  .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:18px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; }
+  .card h3 { margin:0 0 6px; font-size:18px; }
+  .card p { margin:0; color:var(--muted); font-size:15px; }
+  .num { width:34px; height:34px; border-radius:50%; background:rgba(247,119,63,.15); color:var(--brand2); display:grid; place-items:center; font-weight:800; margin-bottom:12px; }
+  .tabs { display:flex; gap:6px; margin-bottom:-1px; flex-wrap:wrap; }
+  .tab { padding:10px 18px; border:1px solid var(--line); border-bottom:none; border-radius:10px 10px 0 0; background:transparent; color:var(--muted); font:inherit; font-weight:600; cursor:pointer; }
+  .tab.on { background:var(--panel); color:var(--text); }
+  .pane { display:none; background:var(--panel); border:1px solid var(--line); border-radius:0 12px 12px 12px; padding:22px; }
+  .pane.on { display:block; }
+  .pane ol { margin:0 0 0 20px; padding:0; } .pane li { margin:6px 0; color:var(--muted); } .pane li b { color:var(--text); }
+  .code { position:relative; margin:14px 0; }
+  .code pre { margin:0; background:#06080c; border:1px solid var(--line); border-radius:10px; padding:16px 92px 16px 16px; overflow-x:auto; font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; color:#d7e1ff; }
+  .copy { position:absolute; top:9px; right:9px; padding:6px 12px; border-radius:7px; border:1px solid var(--line); background:var(--panel); color:var(--text); font:600 13px system-ui; cursor:pointer; }
+  .copy.done { color:var(--ok); border-color:var(--ok); }
+  .gallery { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:16px; }
+  .gallery figure { margin:0; } .gallery img { width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  .gallery figcaption { color:var(--muted); font-size:14px; margin-top:6px; font-family:ui-monospace,Menlo,Consolas,monospace; }
+  .chat { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:6px 22px; }
+  .chat p { margin:14px 0; font-family:ui-monospace,Menlo,Consolas,monospace; font-size:15px; }
+  .chat p::before { content:"> "; color:var(--brand); }
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  td, th { text-align:left; padding:10px 12px; border-bottom:1px solid var(--line); vertical-align:top; }
+  th { color:var(--muted); font-weight:600; } td code { color:var(--brand2); }
+  details { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 18px; margin-bottom:10px; }
+  summary { cursor:pointer; font-weight:700; } details p { color:var(--muted); margin:10px 0 0; }
+  footer { padding:40px 0; border-top:1px solid var(--line); color:var(--muted); font-size:14px; text-align:center; }
+  @media (max-width:640px) { nav .links a:not(.gh) { display:none; } }
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#"><i>✳</i>thumbcopy</a>
+  <div class="links">
+    <a href="#install">Install</a><a href="#use">How to use</a><a href="#gallery">Gallery</a><a href="#faq">FAQ</a>
+    <a class="gh" href="https://github.com/crazy-sp/thumbcopy">GitHub ↗</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="pill">Free · open source · Windows · macOS · Linux</div>
+  <h1>Make <span>any YouTube thumbnail</span><br>exactly how you want it</h1>
+  <p class="sub">A free Claude skill. Show it thumbnails you like: it measures every font, colour and layout, rebuilds them, checks the copy against the original, and then makes them for <b>your</b> video.</p>
+  <div class="cta">
+    <a class="btn main" href="#install">Install in 2 minutes</a>
+    <a class="btn" href="https://github.com/crazy-sp/thumbcopy/releases/latest">Download .zip</a>
+    <a class="btn" href="https://github.com/crazy-sp/thumbcopy">★ Star on GitHub</a>
+  </div>
+  <img src="gallery/banner.jpg" alt="Six thumbnails made with thumbcopy">
+</div></header>
+
+<section><div class="wrap">
+  <h2>Why thumbcopy</h2>
+  <p class="lead">Designer-level thumbnails without Photoshop, Canva Pro, or paid AI image credits.</p>
+  <div class="grid3">
+    <div class="card"><h3>🎯 Exact copies</h3><p>Measures text boxes and colours to the pixel and matches fonts from all of Google Fonts. Every copy is scored against the original.</p></div>
+    <div class="card"><h3>💸 100% free</h3><p>Open-source tools, free fonts, public-domain photos and maps. No sign-ups, no API keys. It runs on your own computer.</p></div>
+    <div class="card"><h3>💬 Just talk to it</h3><p>"Make the title yellow", "swap the photo for a rocket", "mix the first and third one". Every change is saved as a new version.</p></div>
+    <div class="card"><h3>🧑 People, safely</h3><p>Free stock photos are cut out automatically and their faces covered by an app icon. Or use your own photos and face.</p></div>
+    <div class="card"><h3>🗺️ Draws anything</h3><p>3D text, glow, arrows, circles, emoji, phones and laptops, charts, world maps, stick figures, money: 15+ layer types.</p></div>
+    <div class="card"><h3>✅ Tested everywhere</h3><p>Every change is tested automatically on Windows, macOS and Linux with three Python versions.</p></div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <h2>Install</h2>
+  <p class="lead">You need <a href="https://claude.com/claude-code">Claude Code</a> (terminal, desktop app, or VS Code). The installer does the rest: Python libraries, free fonts, self-test.</p>
+  <div class="tabs" role="tablist">
+    <button class="tab on" data-t="win">Windows</button>
+    <button class="tab" data-t="mac">macOS</button>
+    <button class="tab" data-t="linux">Linux</button>
+    <button class="tab" data-t="zip">Manual (.zip)</button>
+  </div>
+  <div class="pane on" id="win">
+    <ol><li>Open <b>PowerShell</b>: Start menu → type "PowerShell" → Enter.</li><li>Paste this line and press <b>Enter</b>:</li></ol>
+    <div class="code"><pre>irm https://raw.githubusercontent.com/crazy-sp/thumbcopy/main/install.ps1 | iex</pre><button class="copy">Copy</button></div>
+    <ol start="3"><li>No Python? It offers to install it for you. Or get it from <a href="https://www.python.org/downloads/">python.org</a> (tick <b>"Add python.exe to PATH"</b>), open a new PowerShell window and run the line again.</li><li>Wait for <b>all good</b> (about 2 minutes).</li></ol>
+  </div>
+  <div class="pane" id="mac">
+    <ol><li>Open <b>Terminal</b>: ⌘ + Space → "Terminal".</li><li>Paste this line and press <b>Return</b>:</li></ol>
+    <div class="code"><pre>curl -fsSL https://raw.githubusercontent.com/crazy-sp/thumbcopy/main/install.sh | bash</pre><button class="copy">Copy</button></div>
+    <ol start="3"><li>No Python 3? Install it from <a href="https://www.python.org/downloads/">python.org</a> (or <code>brew install python</code>) and run the line again.</li><li>Wait for <b>all good</b> (about 2 minutes).</li></ol>
+  </div>
+  <div class="pane" id="linux">
+    <div class="code"><pre>curl -fsSL https://raw.githubusercontent.com/crazy-sp/thumbcopy/main/install.sh | bash</pre><button class="copy">Copy</button></div>
+    <ol><li>Ubuntu/Debian: if it says it can't create the Python environment, run <code>sudo apt install python3-venv python3-pip</code>, then run the line again.</li></ol>
+  </div>
+  <div class="pane" id="zip">
+    <ol>
+      <li>Download <a href="https://github.com/crazy-sp/thumbcopy/releases/latest/download/thumbcopy.zip"><b>thumbcopy.zip</b></a> and unzip it.</li>
+      <li>Move the <b>thumbcopy</b> folder to <code>C:\Users\&lt;you&gt;\.claude\skills\</code> (Windows) or <code>~/.claude/skills/</code> (macOS/Linux).</li>
+      <li>Run setup once, or let Claude run it the first time you use <code>/thumbcopy</code>:</li>
+    </ol>
+    <div class="code"><pre>py -3 "%USERPROFILE%\.claude\skills\thumbcopy\scripts\setup.py"        # Windows
+python3 ~/.claude/skills/thumbcopy/scripts/setup.py                  # macOS / Linux</pre><button class="copy">Copy</button></div>
+  </div>
+</div></section>
+
+<section id="use"><div class="wrap">
+  <h2>How to use it</h2>
+  <p class="lead">Open Claude Code in your video's folder, type <code>/thumbcopy</code>, and say what you want.</p>
+  <div class="grid3" style="margin-bottom:28px">
+    <div class="card"><div class="num">1</div><h3>Show it what you like</h3><p>A folder of thumbnails you admire, or just a description.</p></div>
+    <div class="card"><div class="num">2</div><h3>It copies the design</h3><p>Layout, fonts, colours and effects, scored against the original until it's 85+/100.</p></div>
+    <div class="card"><div class="num">3</div><h3>You get yours</h3><p>Your title, your pictures, free photos with credits, plus a phone-size preview.</p></div>
+  </div>
+  <div class="chat">
+    <p>/thumbcopy copy the thumbnails in ~/Desktop/refs for my video "How I edit 10x faster"</p>
+    <p>/thumbcopy a big-number thumbnail for "7 free AI tools", dark blue, shocked emoji</p>
+    <p>/thumbcopy make the title bigger and yellow</p>
+    <p>/thumbcopy use my photo me.jpg, it's me, don't cover the face</p>
+  </div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <h2>Gallery</h2>
+  <p class="lead">Made by thumbcopy for one test video, "Top 5 niches for faceless channels". These are 6 of the 10 built-in styles.</p>
+  <div class="gallery">
+    <figure><img loading="lazy" src="gallery/three_cards.jpg" alt="three cards style"><figcaption>three_cards</figcaption></figure>
+    <figure><img loading="lazy" src="gallery/evidence_board.jpg" alt="evidence board style"><figcaption>evidence_board</figcaption></figure>
+    <figure><img loading="lazy" src="gallery/money_reveal.jpg" alt="money reveal style"><figcaption>money_reveal</figcaption></figure>
+    <figure><img loading="lazy" src="gallery/stick_reveal.jpg" alt="stick figure style"><figcaption>stick_reveal</figcaption></figure>
+    <figure><img loading="lazy" src="gallery/map_grid.jpg" alt="map grid style"><figcaption>map_grid</figcaption></figure>
+    <figure><img loading="lazy" src="gallery/face_reaction.jpg" alt="face reaction style"><figcaption>face_reaction</figcaption></figure>
+  </div>
+  <p style="color:var(--muted);font-size:14px;margin-top:14px">Photos: CC0 / public domain. <a href="https://github.com/crazy-sp/thumbcopy/blob/main/docs/gallery/CREDITS.md">Credits</a>.</p>
+  <table style="margin-top:26px">
+    <tr><th>Built-in style</th><th>Good for</th></tr>
+    <tr><td><code>three_cards</code></td><td>Listicles: three tall photo cards with labels</td></tr>
+    <tr><td><code>evidence_board</code></td><td>History, true crime: map, aged photos, red string</td></tr>
+    <tr><td><code>money_reveal</code></td><td>Making money, tools: app icons → a big reveal</td></tr>
+    <tr><td><code>stick_reveal</code></td><td>Animation and faceless channels: stick figure, money, stat cards</td></tr>
+    <tr><td><code>map_grid</code></td><td>Geography, travel: a map plus photo cards</td></tr>
+    <tr><td><code>face_reaction</code></td><td>A person reacting to a glowing result</td></tr>
+    <tr><td><code>before_after</code></td><td>Transformations</td></tr>
+    <tr><td><code>versus</code></td><td>X vs Y with a VS burst</td></tr>
+    <tr><td><code>big_number</code></td><td>"7 tools…": a giant 3D number</td></tr>
+    <tr><td><code>tutorial_device</code></td><td>Your result on a laptop screen</td></tr>
+  </table>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Is it really free?</summary><p>Yes. The skill is MIT-licensed, and everything it uses is free and open: Pillow, OpenCV, rembg, Google Fonts, Noto Emoji, Natural Earth maps, and public-domain photos. You only need your Claude plan.</p></details>
+  <details><summary>Does it work in Claude.ai (the website)?</summary><p>It's built and tested for Claude Code. You can upload the zip under Settings → Capabilities → Skills, but that only works if your code environment can download from the internet. It isn't tested automatically there.</p></details>
+  <details><summary>Can I copy any creator's thumbnail?</summary><p>It copies the <b>design</b> (layout, fonts, colours, effects). It doesn't paste other creators' photos, characters or logos into yours: it rebuilds them with free photos and drawings. Your own old thumbnails can be reused fully.</p></details>
+  <details><summary>Why are faces covered?</summary><p>A stranger's face selling your video is misleading, so stock photos get an icon over the face. Your own face is shown when you say it's you.</p></details>
+  <details><summary>Something went wrong. What now?</summary><p>Run the self-test (<code>doctor.py</code>). It says exactly what to fix. See <a href="https://github.com/crazy-sp/thumbcopy#troubleshooting">Troubleshooting</a>, or <a href="https://github.com/crazy-sp/thumbcopy/issues/new/choose">open an issue</a>.</p></details>
+  <details><summary>Is it affiliated with Anthropic?</summary><p>No. It's an independent, free community skill.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+  thumbcopy · MIT licence · <a href="https://github.com/crazy-sp/thumbcopy">GitHub</a> · <a href="https://github.com/crazy-sp/thumbcopy/issues">Issues</a> · <a href="https://github.com/crazy-sp/thumbcopy/releases">Releases</a><br>
+  Independent community project, not affiliated with Anthropic.
+</div></footer>
+
+<script>
+  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
+    document.querySelectorAll('.tab,.pane').forEach(e => e.classList.remove('on'));
+    t.classList.add('on'); document.getElementById(t.dataset.t).classList.add('on');
+  });
+  const ua = navigator.userAgent;
+  const os = /Mac/.test(ua) ? 'mac' : /Linux|X11/.test(ua) && !/Android/.test(ua) ? 'linux' : 'win';
+  document.querySelector(`.tab[data-t="${os}"]`).click();
+  document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
+    const txt = b.previousElementSibling.innerText;
+    try { await navigator.clipboard.writeText(txt); } catch (e) {
+      const r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
+      getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy');
+    }
+    b.textContent = 'Copied!'; b.classList.add('done');
+    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
+  });
+</script>
+</body>
+</html>

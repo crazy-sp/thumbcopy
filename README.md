@@ -9,6 +9,8 @@
 [![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 ![Windows | macOS | Linux](https://img.shields.io/badge/works%20on-Windows%20%7C%20macOS%20%7C%20Linux-blue)
 
+**[Website](https://crazy-sp.github.io/thumbcopy/) · [Install](#install) · [Download .zip](https://github.com/crazy-sp/thumbcopy/releases/latest/download/thumbcopy.zip) · [Gallery](#gallery) · [Help](#troubleshooting)**
+
 <img src="docs/gallery/banner.jpg" alt="Six thumbnails made with thumbcopy" width="820">
 
 </div>
