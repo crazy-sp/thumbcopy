@@ -35,7 +35,7 @@ jobs:
           THUMBCOPY_TEST_ARTIFACTS="$GITHUB_WORKSPACE/test-out" "$PY" tests/smoke_test.py $EXTRA
       - name: setup.py again (re-running must be safe)
         run: python thumbcopy/scripts/setup.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: renders-${{ matrix.os }}-py${{ matrix.python }}
