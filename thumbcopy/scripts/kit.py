@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageChops, ImageEnhan
 import sys
 for _s in (sys.stdout, sys.stderr):  # Windows consoles: never crash printing a special character
     try:
-        _s.reconfigure(errors="replace")
+        _s.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
 

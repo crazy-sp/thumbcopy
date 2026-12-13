@@ -30,7 +30,7 @@ except Exception as e:
 
 for _s in (sys.stdout, sys.stderr):  # Windows consoles: never crash printing a special character
     try:
-        _s.reconfigure(errors="replace")
+        _s.reconfigure(encoding="utf-8", errors="replace")
     except Exception:
         pass
 sess = new_session("isnet-general-use")

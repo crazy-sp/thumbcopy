@@ -16,7 +16,7 @@ def utf8_console():
     """Windows consoles default to cp1252: never crash on an emoji or arrow in a message."""
     for s in (sys.stdout, sys.stderr):
         try:
-            s.reconfigure(errors="replace")
+            s.reconfigure(encoding="utf-8", errors="replace")
         except Exception:
             pass
 

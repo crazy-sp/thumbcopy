@@ -15,6 +15,8 @@ SK = os.path.join(ROOT, "thumbcopy")
 SC = os.path.join(SK, "scripts")
 PY = sys.executable
 FAILS = []
+for _s in (sys.stdout, sys.stderr):      # the test's own log: UTF-8 on every OS
+    _s.reconfigure(encoding="utf-8", errors="replace")
 
 
 def run(*args, cwd=None, expect=0):
@@ -23,6 +25,8 @@ def run(*args, cwd=None, expect=0):
     r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     out = (r.stdout or "") + (r.stderr or "")
     print(out[-3000:], flush=True)
+    if "\ufffd" in out:
+        FAILS.append(f"{' '.join(args[:2])}: output has broken characters (not UTF-8)")
     if r.returncode != expect:
         FAILS.append(f"{' '.join(args[:2])}: exit {r.returncode}")
     return out

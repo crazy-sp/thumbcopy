@@ -21,8 +21,8 @@ jobs:
       THUMBCOPY_HOME: ${{ github.workspace }}/.thumbcopy-home
       PYTHONIOENCODING: ""          # test the real default console encoding
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: setup.py (installs everything, then runs doctor.py)
@@ -35,7 +35,7 @@ jobs:
           THUMBCOPY_TEST_ARTIFACTS="$GITHUB_WORKSPACE/test-out" "$PY" tests/smoke_test.py $EXTRA
       - name: setup.py again (re-running must be safe)
         run: python thumbcopy/scripts/setup.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: renders-${{ matrix.os }}-py${{ matrix.python }}
@@ -52,8 +52,8 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
       - name: install.sh (from this checkout)
