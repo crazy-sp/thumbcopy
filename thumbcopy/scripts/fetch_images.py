@@ -32,8 +32,11 @@ def openverse(q, n, allow_by):
     out = []
     for r in fetch_json(u).get("results", []):
         url = r["url"]
-        if "upload.wikimedia.org" in url and "/commons/" in url and not url.lower().endswith(".svg"):
-            p = url.split("/commons/")[1]; url = "https://upload.wikimedia.org/wikipedia/commons/thumb/" + p + "/1600px-" + url.split("/")[-1]
+        pu = urllib.parse.urlparse(url)
+        if (pu.scheme == "https" and pu.hostname == "upload.wikimedia.org" and pu.path.startswith("/wikipedia/commons/")
+                and not pu.path.lower().endswith(".svg")):
+            p = pu.path[len("/wikipedia/commons/"):]   # a/ab/File.jpg -> the 1600 px thumbnail of the same file
+            url = "https://upload.wikimedia.org/wikipedia/commons/thumb/" + p + "/1600px-" + pu.path.rsplit("/", 1)[-1]
         out.append({"id": "ov_" + r["id"], "url": url, "license": r.get("license"), "creator": r.get("creator"), "title": r.get("title"),
                     "page": r.get("foreign_landing_url"), "source": "openverse/" + str(r.get("source"))})
     return out
