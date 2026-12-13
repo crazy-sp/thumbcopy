@@ -1,5 +1,8 @@
 # Changelog
 
+## [Unreleased]
+- Fix: JPG images with rounded corners, a circle mask or a border no longer turn see-through in dark areas (the blue channel was read as transparency).
+
 ## [1.0.1] - 2026-12-13
 Security hardening and a Windows fix.
 

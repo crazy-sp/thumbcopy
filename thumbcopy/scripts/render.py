@@ -266,7 +266,7 @@ def draw_border(im, width, col, radius=0, shape="rrect"):
         d.ellipse([0, 0, w * s - 1, h * s - 1], outline=color(col), width=int(width * s))
     else:
         d.rounded_rectangle([0, 0, w * s - 1, h * s - 1], radius * s, outline=color(col), width=int(width * s))
-    return Image.alpha_composite(im, o.resize((w, h), Image.LANCZOS))
+    return Image.alpha_composite(im.convert("RGBA"), o.resize((w, h), Image.LANCZOS))
 
 
 # ================================================================== layer renderers: return (elem, x, y) or ("base", img)
@@ -306,7 +306,7 @@ def L_image(L, ctx, base):
         q = [[num(p[0], "x", ctx), num(p[1], "y", ctx)] for p in L["quad"]]
         qw = int(max(p[0] for p in q) - min(p[0] for p in q)); qh = int(max(p[1] for p in q) - min(p[1] for p in q))
         src_im = fit_image(im, qw * 2, qh * 2, L.get("fit", "cover"), L.get("focus", (.5, .5))) if im is not None else placeholder(qw * 2, qh * 2, str(src))
-        src_im = filters(src_im, L.get("filter"))
+        src_im = filters(src_im, L.get("filter")).convert("RGBA")   # a JPG has no alpha: never use its blue channel as one
         r = int(L.get("radius", 0)) * 2
         if r:
             m = rr_mask(src_im.width, src_im.height, r); src_im.putalpha(ImageChops.multiply(src_im.split()[-1], m))
@@ -317,7 +317,7 @@ def L_image(L, ctx, base):
     w, h = max(1, int(round(w))), max(1, int(round(h)))
     fit = L.get("fit", "contain" if L.get("cutout") else "cover")
     el = fit_image(im, w, h, fit, L.get("focus", (.5, .5))) if not missing else placeholder(w, h, str(src))
-    el = filters(el, L.get("filter"))
+    el = filters(el, L.get("filter")).convert("RGBA")   # a JPG has no alpha: never use its blue channel as one
     shape = L.get("mask", "rrect"); r = int(L.get("radius", 0))
     if r or shape in ("circle", "ellipse"):
         el.putalpha(ImageChops.multiply(el.split()[-1], rr_mask(w, h, r, shape)))

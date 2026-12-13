@@ -124,6 +124,17 @@ def main():
         out = run(os.path.join(SC, "render.py"), broken, cwd=proj, expect=1)
         need("line" in out.lower(), "broken JSON gives a line number")
 
+        # 6a. a dark JPG with rounded corners and a border stays dark (a JPG has no alpha channel)
+        from PIL import Image
+        Image.new("RGB", (640, 360), (12, 12, 12)).save(os.path.join(proj, "specs", "dark.jpg"), quality=95)
+        dk = os.path.join(proj, "specs", "dark_card.json")
+        json.dump({"name": "dark_card", "layers": [{"type": "bg", "color": "#ffffff"},
+                   {"type": "image", "src": "dark.jpg", "box": [100, 100, 640, 360], "radius": 22, "border": {"width": 6, "color": "#fff"}}]},
+                  open(dk, "w", encoding="utf-8"))
+        run(os.path.join(SC, "render.py"), dk, cwd=proj)
+        px = Image.open(os.path.join(proj, "out", "dark_card.jpg")).convert("L").getpixel((420, 280))
+        need(px < 60, f"a dark JPG card with radius + border stays dark (centre {px})")
+
         # 6b. security: a spec can't run code, write outside out/, or fetch local files
         open(os.path.join(proj, "specs", "evil.py"), "w", encoding="utf-8").write(
             "import os\ndef draw(base, args, ctx):\n    open(os.path.join(os.path.dirname(__file__), 'PWNED'), 'w').write('x')\n    return base\n")
