@@ -762,10 +762,20 @@ def L_adjust(L, ctx, base):
 
 
 def L_custom(L, ctx, base):
+    """Runs a Python file from the user's own project. Off unless the user allows it: a spec shared by someone else
+    must never be able to run code on this computer just by being rendered."""
     import importlib.util
-    p = L["module"] if os.path.isabs(L["module"]) else os.path.join(ctx.spec_dir, L["module"])
+    if not (ctx.cfg.get("allow_custom_code") or os.environ.get("THUMBCOPY_ALLOW_CODE") == "1"):
+        warn("custom layer skipped: it runs Python code. Only if you wrote it yourself, allow it with "
+             '"allow_custom_code": true in project.json or --allow-code')
+        return None
+    root = os.path.realpath(ctx.project or ctx.spec_dir)
+    p = os.path.realpath(os.path.join(ctx.spec_dir, L["module"]))
     if not os.path.exists(p) and ctx.project:
-        p = os.path.join(ctx.project, L["module"])
+        p = os.path.realpath(os.path.join(ctx.project, L["module"]))
+    if os.path.commonpath([root, p]) != root:
+        warn(f"custom layer skipped: {L['module']} is outside the project folder")
+        return None
     spec = importlib.util.spec_from_file_location("custom_" + hashlib.md5(p.encode()).hexdigest()[:6], p)
     mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
     out = getattr(mod, L.get("fn", "draw"))(base, L.get("args", {}), ctx)
@@ -986,6 +996,8 @@ def render_spec(spec, spec_path=None, extra_vars=None, sets=None, debug=False):
             W_(f"layer {lid}: unknown type '{t}'. Types: {', '.join(RENDERERS)}"); continue
         try:
             out = fn(L, ctx, base)
+            if out is None:          # the layer chose to draw nothing (it already said why)
+                continue
             if out[0] == "base":
                 base = out[1]
             else:
@@ -1033,12 +1045,14 @@ def main(argv):
             sets[k] = v; i += 2
         elif a == "--compare": ref = argv[i + 1]; i += 2
         elif a == "--debug": debug = True; i += 1
+        elif a == "--allow-code": os.environ["THUMBCOPY_ALLOW_CODE"] = "1"; i += 1
         else: specs.append(a); i += 1
     made = []
     for sp in specs:
         WARNINGS.clear()
         spec = load_spec(os.path.abspath(sp))
         name = spec.get("name") or os.path.splitext(os.path.basename(sp))[0]
+        name = re.sub(r"[^\w.-]+", "_", os.path.basename(str(name))).strip("._") or "thumbnail"   # never write outside out/
         im, ctx = render_spec(spec, sp, vars_, sets, debug)
         od = out_dir or os.path.join(ctx.project or os.path.dirname(os.path.abspath(sp)), "out")
         os.makedirs(od, exist_ok=True)

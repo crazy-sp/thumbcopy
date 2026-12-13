@@ -187,6 +187,9 @@ With no person ready, it draws a grey silhouette.
 - `grain`: `amount`.
 - `adjust`: any filter keys, applied to everything below.
 - `custom`: `{"module": "custom.py", "fn": "draw", "args": {}}`. Here `draw(base, args, ctx)` returns the new base
+  **Off by default, because it runs code.** It works only when project.json has `"allow_custom_code": true` (or with
+  `render.py --allow-code`), and only for a file inside the project folder. Never turn it on for a spec someone else
+  sent you.
   image, or `(rgba_element, x, y)`. This is the escape hatch for anything the types above can't draw.
 - `note`: ignored. Write comments as `"note"` keys anywhere.
 

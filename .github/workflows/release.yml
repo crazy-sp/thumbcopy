@@ -12,12 +12,16 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - name: build thumbcopy.zip
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: build thumbcopy.zip (+ SHA-256 checksum so anyone can verify the download)
         run: |
           find thumbcopy -name __pycache__ -prune -exec rm -rf {} +
-          zip -qr thumbcopy.zip thumbcopy -x "*.pyc"
+          zip -qr -X thumbcopy.zip thumbcopy -x "*.pyc"
           unzip -l thumbcopy.zip | tail -1
+          sha256sum thumbcopy.zip > SHA256SUMS.txt
+          cat SHA256SUMS.txt
       - name: release notes from CHANGELOG.md
         run: |
           awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## \\[?"v {f=1; next} /^## / && f {exit} f' CHANGELOG.md > notes.md
@@ -25,4 +29,4 @@ jobs:
       - name: publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" thumbcopy.zip --title "thumbcopy $GITHUB_REF_NAME" --notes-file notes.md
+        run: gh release create "$GITHUB_REF_NAME" thumbcopy.zip SHA256SUMS.txt --title "thumbcopy $GITHUB_REF_NAME" --notes-file notes.md

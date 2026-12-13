@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.0.1] - 2026-12-13
+Security hardening and a Windows fix.
+
+- Design files can no longer run code by default: the `custom` layer needs `"allow_custom_code": true` in your own project, and only runs files inside it.
+- Output and photo names are cleaned, so nothing is ever written outside the project folders.
+- Downloads accept only web addresses (`https://`, `http://`).
+- Releases publish `SHA256SUMS.txt`, and both installers verify the zip before installing.
+- Windows: all script output is UTF-8, so names with accents or emoji reach Claude correctly.
+- GitHub Actions pinned to exact versions, with read-only permissions.
+
 ## [1.0.0] - 2026-12-13
 First public release.
 

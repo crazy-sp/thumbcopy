@@ -54,6 +54,14 @@ else
   elif command -v wget >/dev/null 2>&1; then wget -q "$URL" -O "$TMP/thumbcopy.zip"
   else "$PY" -c "import urllib.request,sys; urllib.request.urlretrieve(sys.argv[1], sys.argv[2])" "$URL" "$TMP/thumbcopy.zip"
   fi
+  # verify the download against the release's published SHA-256 fingerprint
+  SUMS_URL="https://github.com/$REPO/releases/latest/download/SHA256SUMS.txt"
+  if curl -fsSL "$SUMS_URL" -o "$TMP/SHA256SUMS.txt" 2>/dev/null; then
+    WANT="$(awk '/thumbcopy.zip/{print $1}' "$TMP/SHA256SUMS.txt")"
+    GOT="$("$PY" -c "import hashlib,sys; print(hashlib.sha256(open(sys.argv[1],'rb').read()).hexdigest())" "$TMP/thumbcopy.zip")"
+    [ -n "$WANT" ] && [ "$WANT" = "$GOT" ] || die "the download's fingerprint doesn't match (corrupted or tampered). Nothing was installed. Try again."
+    say "download verified (SHA-256)"
+  fi
   "$PY" -c "import zipfile,sys; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])" "$TMP/thumbcopy.zip" "$TMP/x"
   SRC="$TMP/x/thumbcopy"
   [ -f "$SRC/SKILL.md" ] || die "the download did not contain the skill; try again or download the zip by hand from https://github.com/$REPO/releases"

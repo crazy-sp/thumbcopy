@@ -62,6 +62,17 @@ try {
         $Url = "https://github.com/$Repo/releases/latest/download/thumbcopy.zip"
         Say "downloading $Url"
         Invoke-WebRequest -Uri $Url -OutFile (Join-Path $Tmp "thumbcopy.zip") -UseBasicParsing
+        # verify the download against the release's published SHA-256 fingerprint
+        $SumsUrl = "https://github.com/$Repo/releases/latest/download/SHA256SUMS.txt"
+        $Sums = $null
+        try { $Sums = (Invoke-WebRequest -Uri $SumsUrl -UseBasicParsing).Content } catch { }
+        if ($Sums) {
+            if ($Sums -is [byte[]]) { $Sums = [Text.Encoding]::UTF8.GetString($Sums) }
+            $Want = ((($Sums -split "`n") | Where-Object { $_ -match "thumbcopy.zip" } | Select-Object -First 1) -split "\s+")[0]
+            $Got = (Get-FileHash -Algorithm SHA256 (Join-Path $Tmp "thumbcopy.zip")).Hash.ToLower()
+            if (-not $Want -or $Want.ToLower() -ne $Got) { Die "the download's fingerprint doesn't match (corrupted or tampered). Nothing was installed. Try again." }
+            Say "download verified (SHA-256)"
+        }
         Expand-Archive -Path (Join-Path $Tmp "thumbcopy.zip") -DestinationPath (Join-Path $Tmp "x") -Force
         $Src = Join-Path $Tmp "x\thumbcopy"
         if (-not (Test-Path (Join-Path $Src "SKILL.md"))) { Die "the download did not contain the skill; download the zip by hand from https://github.com/$Repo/releases" }

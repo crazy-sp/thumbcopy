@@ -161,7 +161,7 @@ def pick(proj, picks):
             c = cands.get(int(n))
             if not c:
                 warn(f"no candidate {n}"); continue
-            name = name or f"img{n}"
+            name = re.sub(r"[^\w.-]+", "_", os.path.basename(name or f"img{n}")).strip("._") or f"img{n}"   # stays inside assets/
             dst = os.path.join(proj, "assets", name + ".jpg")
             shutil.copy(os.path.join(folder, f"c{n}.jpg"), dst)
             f.write(f"- {name}.jpg: \"{c.get('title')}\" by {c.get('creator') or 'unknown'}, {c.get('license')}, {c.get('page')}\n")

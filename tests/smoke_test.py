@@ -124,6 +124,23 @@ def main():
         out = run(os.path.join(SC, "render.py"), broken, cwd=proj, expect=1)
         need("line" in out.lower(), "broken JSON gives a line number")
 
+        # 6b. security: a spec can't run code, write outside out/, or fetch local files
+        open(os.path.join(proj, "specs", "evil.py"), "w", encoding="utf-8").write(
+            "import os\ndef draw(base, args, ctx):\n    open(os.path.join(os.path.dirname(__file__), 'PWNED'), 'w').write('x')\n    return base\n")
+        ev = os.path.join(proj, "specs", "evil.json")
+        json.dump({"name": "../../escaped", "layers": [{"type": "bg", "color": "#000"},
+                   {"type": "custom", "module": "evil.py"}]}, open(ev, "w", encoding="utf-8"))
+        run(os.path.join(SC, "render.py"), ev, cwd=proj)
+        need(not os.path.exists(os.path.join(proj, "specs", "PWNED")), "security: custom code does not run without permission")
+        need(os.path.exists(os.path.join(proj, "out", "escaped.jpg")) and not os.path.exists(os.path.join(tmp, "escaped.jpg")),
+             "security: output name can't leave out/")
+        sys.path.insert(0, SC)
+        import common
+        try:
+            common.fetch("file:///" + os.path.abspath(__file__).replace(os.sep, "/")); need(False, "security: file:// refused")
+        except RuntimeError:
+            need(True, "security: file:// refused")
+
         # 7. contact sheet + the code layouts (no people: they still build)
         run(os.path.join(SC, "sheet.py"), proj)
         need(os.path.exists(os.path.join(proj, "out", "_contact.jpg")), "contact sheet")

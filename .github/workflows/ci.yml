@@ -8,6 +8,13 @@ on:
   schedule:
     - cron: "0 6 * * 1"   # weekly: catches breakage from new library or font versions
 
+permissions:
+  contents: read          # tests only read the code
+
+concurrency:              # a newer push cancels the older, now pointless, run
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     name: ${{ matrix.os }} / python ${{ matrix.python }}
@@ -21,8 +28,10 @@ jobs:
       THUMBCOPY_HOME: ${{ github.workspace }}/.thumbcopy-home
       PYTHONIOENCODING: ""          # test the real default console encoding
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ matrix.python }}
       - name: setup.py (installs everything, then runs doctor.py)
@@ -35,7 +44,7 @@ jobs:
           THUMBCOPY_TEST_ARTIFACTS="$GITHUB_WORKSPACE/test-out" "$PY" tests/smoke_test.py $EXTRA
       - name: setup.py again (re-running must be safe)
         run: python thumbcopy/scripts/setup.py
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: renders-${{ matrix.os }}-py${{ matrix.python }}
@@ -52,8 +61,10 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
       - name: install.sh (from this checkout)
@@ -66,3 +77,24 @@ jobs:
           $env:THUMBCOPY_SOURCE = "$env:GITHUB_WORKSPACE\thumbcopy"
           ./install.ps1 -Yes
           if (-not (Test-Path "$HOME\.claude\skills\thumbcopy\SKILL.md")) { throw "skill not installed" }
+
+  released-installer:
+    # the exact lines from the README, against the published release (download + SHA-256 check + setup)
+    name: public install line / ${{ matrix.os }}
+    if: github.event_name != 'pull_request'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: install.sh from GitHub
+        if: runner.os != 'Windows'
+        run: curl -fsSL https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.sh | bash
+      - name: install.ps1 from GitHub
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: irm https://raw.githubusercontent.com/${{ github.repository }}/${{ github.sha }}/install.ps1 | iex

@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; font-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>thumbcopy: free Claude skill for YouTube thumbnails</title>
 <meta name="description" content="A free Claude skill that copies any YouTube thumbnail style and makes it for your video. Exact fonts, colours and layouts. Windows, macOS, Linux.">
 <meta property="og:title" content="thumbcopy: make any YouTube thumbnail, free, with Claude">
@@ -193,20 +195,6 @@ python3 ~/.claude/skills/thumbcopy/scripts/setup.py                  # macOS / L
   Independent community project, not affiliated with Anthropic.
 </div></footer>
 
-<script>
-  document.querySelectorAll('.tab').forEach(t => t.onclick = () => {
-    document.querySelectorAll('.tab,.pane').forEach(e => e.classList.remove('on'));
-    t.classList.add('on'); document.getElementById(t.dataset.t).classList.add('on');
-  });
-  document.querySelectorAll('.copy').forEach(b => b.onclick = async () => {
-    const txt = b.previousElementSibling.innerText;
-    try { await navigator.clipboard.writeText(txt); } catch (e) {
-      const r = document.createRange(); r.selectNodeContents(b.previousElementSibling);
-      getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy');
-    }
-    b.textContent = 'Copied!'; b.classList.add('done');
-    setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 1600);
-  });
-</script>
+<script src="site.js"></script>
 </body>
 </html>

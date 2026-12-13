@@ -50,6 +50,8 @@ def fetch(url, out=None, timeout=60, headers=None, tries=3):
 
 
 def _fetch(url, out=None, timeout=60, headers=None):
+    if not str(url).lower().startswith(("https://", "http://")):
+        raise RuntimeError(f"refused to download a non-web address: {str(url)[:80]}")   # no file://, ftp:// ...
     hdr = {"User-Agent": UA}
     hdr.update(headers or {})
     data, err = None, None
