@@ -1,7 +1,10 @@
 # Changelog
 
-## [Unreleased]
+## [1.0.2] - 2026-12-21
+A fix for JPG cards, plus steadier tests.
+
 - Fix: JPG images with rounded corners, a circle mask or a border no longer turn see-through in dark areas (the blue channel was read as transparency).
+- Tests: every job now has a time limit, so a stuck run stops instead of waiting for hours.
 
 ## [1.0.1] - 2026-12-13
 Security hardening and a Windows fix.
